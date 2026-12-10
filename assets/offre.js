@@ -2,17 +2,17 @@
    Décision Guillaume, 19.11.2026. Le document 01 fixe les phrases publiques. */
 var EXIOR_OFFRE = {
   marque: "EXIOR",
-  produit: "Architecture évolutive de votre entreprise",
+  produit: "EXIOR Architecture",
   prix: "990\u00a0€",
-  prixHt: "990\u00a0€ HT",
+  prixHt: "990\u00a0€",
   prixMontant: "990",
   devise: "EUR",
   paiement: "paiement unique",
   delai: "7 jours ouvrés",
-  declencheur: "après réception du dossier complet",
-  perimetre: "Conception seulement.",
-  hors: "Le déploiement, l’Espace EXIOR, l’hébergement et l’exploitation sont sur devis séparé.",
-  cta: "Obtenir mon architecture — 990 €",
+  declencheur: "après paiement et dossier complet",
+  perimetre: "Collecte, cartographie du périmètre convenu, analyse économique, alternatives, architecture cible, plan de transformation, proposition de déploiement et proposition d’exploitation.",
+  hors: "Le déploiement et l’exploitation ne sont pas inclus. Aucun achat supplémentaire n’est obligatoire.",
+  cta: "Commander mon architecture — 990 €",
   stripe: "https://buy.stripe.com/fZu5kC0Zqenp5VF6h77IY05",
   email: "exior.tech@gmail.com"
 };
