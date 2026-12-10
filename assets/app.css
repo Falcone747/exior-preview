@@ -89,3 +89,4 @@ input[type=range]{accent-color:#00F0FF;width:100%}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media (max-width:560px){.hide-s{display:none}.top-cta{font-size:14px;padding:11px 14px}.cta-row .btn,.cta-row .btn-ghost{width:100%}}
 @media (max-width:1000px){.phases{grid-template-columns:minmax(0,1fr)}}.phase .btn-full{white-space:normal;text-align:center;line-height:1.25}
+.btn-sm{min-height:44px}
