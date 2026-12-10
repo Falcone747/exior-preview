@@ -15,6 +15,35 @@
     });
   }
 
+  document.querySelectorAll("video[data-clip]").forEach(function (v) {
+    var name = v.getAttribute("data-clip");
+    var ext = v.canPlayType('video/webm; codecs="vp9"') ? "webm" : "mp4";
+    var loaded = false;
+    function start() {
+      var clips = window.EXIOR_CLIPS || {};
+      if (!clips[name]) return;
+      v.src = clips[name];
+      var pr = v.play();
+      if (pr && pr.catch) pr.catch(function () {});
+    }
+    function load() {
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement("script");
+      s.src = "assets/video/" + name + "." + ext + ".js";
+      s.onload = start;
+      document.head.appendChild(s);
+    }
+    load();
+    if (!("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting) {
+        if (!loaded) load();
+        else if (v.src) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      } else if (v.src) v.pause();
+    }, { rootMargin: "200px", threshold: 0.01 }).observe(v);
+  });
+
   document.querySelectorAll("details.drawer a").forEach(function (a) {
     a.addEventListener("click", function () {
       a.closest("details").removeAttribute("open");
@@ -154,7 +183,7 @@
       var mine = ++token;
       var alive = function () { return mine === token; };
       feed.innerHTML = "";
-      askSpan.textContent = "Demander à EXIOR...";
+      askSpan.textContent = "Interroger l’exemple...";
       askSpan.classList.remove("on");
       if (reply) reply.classList.remove("on");
       var n = 0;
