@@ -700,3 +700,8 @@ textarea { min-height: 96px; resize: vertical; }
   [data-node] { opacity: 1; }
   .caret { animation: none; }
 }
+
+/* Vidéos Remotion (boucle, sans son) */
+.vid { margin: 40px 0 0; }
+.vid video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.08); background: #0a0a0b; }
+video.land { display: block; }
